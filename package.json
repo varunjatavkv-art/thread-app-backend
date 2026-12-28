@@ -20,12 +20,17 @@
   },
   "homepage": "https://github.com/varunjatavkv-art/thread-app-backend#readme",
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "tsc-watch": "^7.2.1",
     "typescript": "^7.1.2"
   },
   "dependencies": {
+    "@apollo/server": "^6.0.1",
+    "@as-integrations/express5": "^2.0.0",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "graphql": "^17.1.0"
   }
 }

@@ -3,6 +3,7 @@ import { expressMiddleware } from "@as-integrations/express5";
 import cors from "cors";
 import createApolloGraphqlServer from "./graphql/index.js";
 import { config } from "dotenv";
+import UserService from "./graphql/user/service.js";
 
 config();
 const app = express();
@@ -16,7 +17,20 @@ async function startServer() {
     "/graphql",
     cors(),
     express.json(),
-    expressMiddleware(await createApolloGraphqlServer()),
+    expressMiddleware(await createApolloGraphqlServer(), {
+      context: async ({ req }) => {
+        // @ts-ignore
+        const token = req.headers["token"];
+        if (typeof token !== "string") return {};
+
+        try {
+          const user = UserService.decodeJWTToken(token);
+          return { user };
+        } catch (error) {
+          return {}; // invalid or expired token: treat as logged out
+        }
+      },
+    }),
   );
 }
 

@@ -4,6 +4,7 @@ import { User } from "./user/index.js";
 async function createApolloGraphqlServer() {
   const server = new ApolloServer({
     typeDefs: `
+              ${User.typeDefs}
               type Query {
                 ${User.queries}
               }

@@ -54,6 +54,14 @@ class UserService {
     const token = JWT.sign({ id: user.id, email: user.email }, "$uperm@n");
     return token;
   }
+
+  public static decodeJWTToken(token: string) {
+    return JWT.verify(token, "$uperm@n");
+  }
+
+  public static getUserbyId(id: string) {
+    return prismaClient.user.findUnique({ where: { id } });
+  }
 }
 
 export default UserService;

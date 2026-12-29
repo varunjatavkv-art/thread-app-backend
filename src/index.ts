@@ -2,7 +2,9 @@ import express from "express";
 import { expressMiddleware } from "@as-integrations/express5";
 import cors from "cors";
 import createApolloGraphqlServer from "./graphql/index.js";
+import { config } from "dotenv";
 
+config();
 const app = express();
 const PORT = process.env.PORT || 8000;
 
